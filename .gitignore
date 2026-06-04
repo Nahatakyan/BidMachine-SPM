@@ -2,3 +2,6 @@
 .swiftpm/
 .DS_Store
 *.xcodeproj
+# Library package: Package.resolved is not consumed downstream (the app's own
+# Package.resolved governs resolution), so it's intentionally untracked.
+Package.resolved
