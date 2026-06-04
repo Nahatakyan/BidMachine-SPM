@@ -36,7 +36,9 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/bidmachine/BidMachine-SPM",
-            "3.5.0"..<"4.0.0"
+            // Capped at 3.6 (upToNextMinor 3.5): the adapter uses `BidMachine.BidMachineSynchronized`,
+            // which was removed in BidMachine 3.7. Do NOT widen without updating the adapter sources.
+            "3.5.0"..<"3.6.0"
         )
     ],
     targets: [
