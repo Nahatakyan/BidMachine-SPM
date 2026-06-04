@@ -17,8 +17,6 @@ final class PrebidBannerAdapter: MediationAdapter {
         for adConfiguration: MediationBannerAdConfiguration,
         completionHandler: @escaping GADMediationBannerLoadCompletionHandler
     ) {
-        // DEBUG(BM-fill-probe):
-        AppLogger.error("DEBUG(BM-fill-probe) BidMachineCustomEventBanner.loadBanner invoked by GAM", category: "bm_fill_probe")
         self.provider = .bannerOrFail(
             googleSize: adConfiguration.adSize,
             strategy: .prebid,

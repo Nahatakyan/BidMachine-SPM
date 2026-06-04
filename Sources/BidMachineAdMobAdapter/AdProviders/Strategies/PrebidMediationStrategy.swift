@@ -27,12 +27,6 @@ final class PrebidMediationStrategy<T: BidMachineAdProtocol>: NSObject, AdMediat
     func load(settings: MediationSettings, format: BidMachine.AdFormat) {
         let storageResult = AdMobAdapter.shared.storageService.fetchResult(format, settings)
 
-        // DEBUG(BM-fill-probe):
-        AppLogger.error(
-            "DEBUG(BM-fill-probe) PrebidMediationStrategy.load format=\(format) price=\(settings.price) compareType=\(settings.compareType.rawValue) prebid=\(storageResult.prebid) hasAd=\(storageResult.ad != nil)",
-            category: "bm_fill_probe"
-        )
-
         guard storageResult.prebid else  {
             failure(ErrorProvider.admob.withDescription("Can't find prebid ad"))
             return
